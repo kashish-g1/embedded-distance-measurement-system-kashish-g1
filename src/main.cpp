@@ -27,6 +27,9 @@
  // Create variable to store calculated distance
     float distance;
 void setup() {
+    /**
+ * @brief Initializes serial communication and ultrasonic sensor pins.
+ */
 
     // TODO 5:
     // Initialize Serial communication (9600 baud rate)
@@ -34,31 +37,53 @@ void setup() {
 
     // TODO 6:
     // Configure TRIG as OUTPUT
+   pinMode(TRIG_PIN, OUTPUT);
+
 
     // TODO 7:
     // Configure ECHO as INPUT
+   pinMode(ECHO_PIN, INPUT);
 
     // TODO 8:
     // Print system initialization message
+   Serial.println("Ultrasonic Distance Measurement System Initialized");
+
 }
+
+/**
+ * @brief Continuously measures and prints distance in cm.
+ */
 
 void loop() {
 
     // TODO 9:
     // Set TRIG LOW for 2 microseconds
+   digitalWrite(TRIG_PIN, LOW);
+   delayMicroseconds(2);
+
 
     // TODO 10:
     // Send 10 microsecond pulse on TRIG
+    digitalWrite(TRIG_PIN, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(TRIG_PIN, LOW);
+
 
     // TODO 11:
     // Measure pulse duration on ECHO using pulseIn()
+    duration = pulseIn(ECHO_PIN, HIGH);
 
     // TODO 12:
     // Calculate distance in cm
+    distance = duration * 0.0343 / 2;
 
     // TODO 13:
     // Print calculated distance
+    Serial.print("Distance: ");
+    Serial.print(distance);
+    Serial.println(" cm");
 
     // TODO 14:
     // Add delay (500ms)
+    delay(500);
 }
