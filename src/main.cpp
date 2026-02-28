@@ -20,10 +20,12 @@
     #define ECHO_PIN 10
  // TODO 3:
  // Create variable to store duration
+    long duration;
+
 
  // TODO 4:
  // Create variable to store calculated distance
-
+    float distance;
 void setup() {
 
     // TODO 5:
