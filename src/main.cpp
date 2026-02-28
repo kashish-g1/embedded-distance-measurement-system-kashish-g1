@@ -2,8 +2,8 @@
 /**
  * @file main.cpp
  * @brief Embedded Distance Measurement using Ultrasonic Sensor
- * @author YOUR_NAME
- * @date YYYY-MM-DD
+ * @author Kashish Gupta
+ * @date 2026-02-28
  *
  * @details
  * Measures distance using HC-SR04 ultrasonic sensor
